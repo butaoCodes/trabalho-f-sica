@@ -1,0 +1,286 @@
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#030303;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    user-select:none;
+}
+
+.container{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    text-align:center;
+    width:380px;
+}
+
+h1{
+    margin:0 0 10px;
+    color:#333;
+}   
+
+.temp-display{
+    font-size:2.5rem;
+    font-weight:bold;
+    color:#020202;
+    margin-bottom:5px;
+}
+
+.condition{
+    font-style:italic;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.stage{
+    width:240px;
+    height:260px;
+    border:2px dashed #ccc;
+    margin:0 auto 20px;
+    position:relative;
+    background:#fafafa;
+    border-radius:10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+    padding-top:18px;
+}
+
+.status-text{
+    font-weight:bold;
+    margin-bottom:16px;
+    font-size:1.1rem;
+    height:auto;
+    line-height:1.2;
+    z-index:1;
+}
+
+.stickman{
+    position:relative;
+    width:60px;
+    height:130px;
+    transition:transform .1s;
+}
+
+.head{
+    width:30px;
+    height:30px;
+    border:3px solid #333;
+    border-radius:50%;
+    position:absolute;
+    top:-10px;
+    left:15px;
+    background:#fafafa;
+    z-index:2;
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+.head.troll{
+    background-image:url("trollface.png");
+    border:none;
+    width:38px;
+    height:38px;
+    left:8px;
+    top:-4px;
+}
+
+.head.troll-triste{
+    background-image:url("trollfacetriste.png");
+    border:none;
+    width:38px;
+    height:38px;
+    left:8px;
+    top:-4px;
+}
+
+.body-line{
+    width:3px;
+    height:50px;
+    background:#333;
+    position:absolute;
+    top:33px;
+    left:27px;
+}
+
+.arm-l{
+    width:30px;
+    height:3px;
+    background:#333;
+    position:absolute;
+    top:45px;
+    left:0;
+    transform:rotate(-15deg);
+}
+
+.arm-r{
+    width:30px;
+    height:3px;
+    background:#333;
+    position:absolute;
+    top:45px;
+    left:27px;
+    transform:rotate(15deg);
+}
+
+.leg-l{
+    width:3px;
+    height:40px;
+    background:#333;
+    position:absolute;
+    top:82px;
+    left:17px;
+    transform:rotate(20deg);
+}
+
+.leg-r{
+    width:3px;
+    height:40px;
+    background:#333;
+    position:absolute;
+    top:82px;
+    left:37px;
+    transform:rotate(-20deg);
+}
+
+.sweat-drop{
+    position:absolute;
+    width:4px;
+    height:7px;
+    background:#00bcd4;
+    border-radius:50%;
+    display:none;
+    z-index:5;
+}
+
+.sweat1{
+    top:15px;
+    left:8px;
+    animation:drip 1.5s infinite;
+}
+
+.sweat2{
+    top:22px;
+    left:45px;
+    animation:drip 1.8s infinite .5s;
+}
+
+@keyframes drip{
+    0%{
+        transform:translateY(0) scaleY(1);
+        opacity:0;
+    }
+    30%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(15px) scaleY(1.2);
+        opacity:0;
+    }
+}
+
+.clothing-item{
+    display:none;
+    position:absolute;
+    pointer-events:none;
+    z-index:3;
+}
+
+.coat-drawn{
+    width:48px;
+    height:70px;
+    background-image:url("casaco.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    top:20px;
+    left:6px;
+}
+
+.tank-drawn{
+    width:46px;
+    height:68px;
+    background-image:url("regata.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    top:30px;
+    left:7px;
+}
+
+.closet{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:15px;
+    padding:10px;
+    background:#f0f0f0;
+    border-radius:8px;
+}
+
+.draggable-cloth{
+    width:65px;
+    height:40px;
+    border-radius:6px;
+    cursor:grab;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 6px rgba(0,0,0,.1);
+    transition:transform .2s;
+    font-size:11px;
+    font-weight:bold;
+    color:#fff;
+    background-color: #5df321;
+    border-color: #FFFF;
+}
+
+.draggable-cloth:active{
+    cursor:grabbing;
+    transform:scale(1.05);
+}
+
+#drag-coat{
+    background:#d32f2f;
+    border:2px solid #9a0007;
+}
+
+#drag-beach{
+    background:#ff9800;
+    border:2px solid #f57c00;
+}
+
+@keyframes shiver{
+    0%{
+        transform:translate(1px,1px) rotate(0deg);
+    }
+    100%{
+        transform:translate(-1px,-1px) rotate(-1deg);
+    }
+}
+
+.shivering{
+    animation:shiver .1s infinite;
+}
+
+.btn-clear{
+    background:#607d8b;
+    color:#fff;
+    border:none;
+    padding:8px 12px;
+    margin-top:10px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.info-text{
+    margin:5px;
+    font-size:.85rem;
+    color:#666;
+}

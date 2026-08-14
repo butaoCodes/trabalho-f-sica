@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima em Jaraguá do Sul</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 id="city-name">Jaraguá do Sul</h1>
+    <div id="temp" class="temp-display">--°C</div>
+    <div id="condition" class="condition">Buscando dados em tempo real...</div>
+
+    <div class="stage" id="drop-zone">
+        <div id="status" class="status-text">Calculando...</div>
+
+        <div id="character" class="stickman">
+            <div id="character-head" class="head"></div>
+            <div class="body-line"></div>
+            <div class="arm-l"></div>
+            <div class="arm-r"></div>
+            <div class="leg-l"></div>
+            <div class="leg-r"></div>
+
+            <div id="sweat1" class="sweat-drop sweat1"></div>
+            <div id="sweat2" class="sweat-drop sweat2"></div>
+
+            <div id="coat-worn" class="clothing-item coat-drawn"></div>
+            <div id="tank-worn" class="clothing-item tank-drawn"></div>
+        </div>
+    </div>
+
+    <p class="info-text">Arraste uma roupa para o boneco:</p>
+
+    <div class="closet">
+        <div id="drag-coat" class="draggable-cloth" draggable="true">CASACO</div>
+        <div id="drag-regata" class="draggable-cloth" draggable="true">REGATA</div>
+    </div>
+
+    <button class="btn-clear" onclick="vestir('nada')">Remover roupa</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
